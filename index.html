@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#03130c">
+<title>FUNIIXX — Neon Digital Playground</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--neon:#39ff9a;--mint:#a8ffd2;--bg:#020a06;--panel:rgba(5,24,14,.82);--line:rgba(57,255,154,.27);--muted:#9ab9a7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;min-height:100vh;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;background:radial-gradient(ellipse at 50% -20%,#0b4227 0%,#04160c 42%,#020805 78%);color:#eafff1;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(rgba(57,255,154,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,154,.025) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.20;pointer-events:none}
+a{color:inherit;text-decoration:none;-webkit-user-select:none;user-select:none}
+.top{position:sticky;top:10px;z-index:20;width:min(94%,1050px);margin:12px auto 0;padding:13px 17px;border:1px solid var(--line);border-radius:16px;background:rgba(2,16,9,.78);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;box-shadow:0 0 25px #00ff8812,inset 0 0 18px #00ff8808}
+.brand{font:700 16px Orbitron,sans-serif;letter-spacing:1px;color:var(--neon);text-shadow:0 0 12px #39ff9a88}
+.status{font:600 10px Orbitron,sans-serif;letter-spacing:1.4px;color:#a9ffd0;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon);animation:pulse 1.5s infinite}
+.hero{width:min(94%,1000px);margin:0 auto;text-align:center;padding:76px 12px 48px;position:relative}
+.eyebrow{font:600 10px Orbitron,sans-serif;letter-spacing:4px;color:#9dffc8;text-shadow:0 0 12px #39ff9a66}
+.hero h1{font:800 clamp(36px,8vw,76px) Orbitron,sans-serif;line-height:1.15;letter-spacing:-2px;margin:17px 0 12px;text-shadow:0 0 12px #39ff9a55,0 0 34px #00ff8844}
+.hero h1 span{color:var(--neon);text-shadow:0 0 8px #39ff9a,0 0 28px #00ff88aa}
+.hero p{color:#b1d7c0;font-size:14px;letter-spacing:.5px}
+.hero-actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:25px}
+.btn,button{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation }
+.btn{position:relative;overflow:hidden;border:1px solid var(--neon);border-radius:11px;padding:12px 18px;background:var(--neon);color:#031109;font:800 11px Orbitron,sans-serif;letter-spacing:.7px;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:before{content:"";position:absolute;top:-60%;left:-70%;width:45%;height:220%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#fff9,transparent);transition:left .55s}
+.btn:hover:before{left:140%}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 12px #39ff9a,0 0 30px #00ff8866}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:#061b10;color:var(--mint);box-shadow:inset 0 0 15px #00ff8810}
+.wrap{width:min(92%,900px);margin:0 auto}
+.section{margin:0 0 34px;scroll-margin-top:95px}
+.section-title{display:flex;align-items:center;gap:11px;margin:0 0 14px;color:var(--neon);font:700 12px Orbitron,sans-serif;letter-spacing:2px;text-shadow:0 0 12px #39ff9a66}
+.section-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#39ff9a66,transparent)}
+.card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(7,29,17,.94),rgba(3,15,9,.91));border:1px solid var(--line);border-radius:19px;padding:23px;box-shadow:0 10px 35px #0006,inset 0 0 25px #00ff8808;transition:transform .28s,border-color .28s,box-shadow .28s}
+.card:before{content:"";position:absolute;inset:-1px;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 15%,#39ff9a18 45%,transparent 70%);transform:translateX(-80%);transition:transform .8s,opacity .4s}
+.card:hover{transform:translateY(-5px);border-color:#39ff9a99;box-shadow:0 12px 38px #00ff881c,0 0 22px #00ff8812,inset 0 0 25px #00ff8810}
+.card:hover:before{opacity:1;transform:translateX(80%)}
+.about-label{font:700 12px Orbitron,sans-serif;color:var(--neon);letter-spacing:1px}
+.about-text{color:#b7d6c2;line-height:1.9;font-size:14px;margin-bottom:0}
+.clock-card{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.clock-caption{color:#a5cbb4;font:600 10px Orbitron,sans-serif;letter-spacing:2px}
+.clock-time{font:700 clamp(25px,6vw,39px) Orbitron,sans-serif;color:var(--neon);letter-spacing:2px;text-shadow:0 0 9px #39ff9a,0 0 25px #00ff8877;font-variant-numeric:tabular-nums}
+.clock-date{font-size:12px;color:#a8c9b5;margin-top:7px}
+.clock-icon{font-size:30px;filter:drop-shadow(0 0 12px #39ff9a88)}
+.game-title{font:700 20px Orbitron,sans-serif;color:var(--neon);text-shadow:0 0 15px #00ff8866;margin:0 0 8px}
+.game-desc{color:#a9cbb6;font-size:13px;line-height:1.7;margin:0 0 18px}
+.gamehead{display:flex;justify-content:space-between;gap:10px;margin:0 0 10px;color:#baffd6;font:600 10px Orbitron,sans-serif;letter-spacing:1px}
+.gamehead b{color:var(--neon);font-size:13px}
+#game{width:100%;height:auto;display:block;background:radial-gradient(ellipse at 50% 100%,#062415,#010805 75%);border:1px solid #39ff9a77;border-radius:14px;box-shadow:inset 0 0 28px #00ff8815,0 0 22px #00ff8812;touch-action:none}
+.controls{display:flex;justify-content:center;gap:12px;margin:14px 0}
+.controls button{min-width:74px;background:#062113;color:var(--neon);border:1px solid #39ff9a88;border-radius:12px;padding:12px 22px;font-size:20px;box-shadow:inset 0 0 15px #00ff8810;touch-action:none;transition:.2s}
+.controls button:active{background:#39ff9a;color:#031109;transform:scale(.93);box-shadow:0 0 18px #39ff9a}
+.game-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.msg{text-align:center;color:#baffd6;font-size:12px;min-height:20px;margin-top:13px}
+.hint{text-align:center;color:#729b82;font-size:10px;margin-top:8px}
+footer{text-align:center;color:#789483;padding:38px 15px 28px;font-size:10px;letter-spacing:1.5px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px var(--neon)}}
+@media(max-width:560px){.hero{padding-top:60px}.card{padding:18px}.top{top:6px}.status{font-size:8px}.clock-card{align-items:flex-start}.clock-icon{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<nav class="top"><a class="brand" href="#">FUNIIXX.exe</a><span class="status"><i class="dot"></i> SYSTEM ONLINE</span></nav>
+<header class="hero">
+  <div class="eyebrow">WELCOME TO MY WEBSITE</div>
+  <h1>HELLO, I'M <span>FUNIIXX</span></h1>
+  <p>Belajar • Berkarya • Berkreasi</p>
+  <div class="hero-actions"><a class="btn" href="#about">EXPLORE WEBSITE</a><a class="btn ghost" href="#arcade">PLAY NEON DODGE</a></div>
+</header>
+<main class="wrap">
+  <section class="section reveal" id="about">
+    <h2 class="section-title">// ABOUT ME</h2>
+    <div class="card"><div class="about-label">HELLO, WORLD!</div><p class="about-text">Halo, saya bernama Fahri dan ini adalah website pertamaku. Selamat datang di dunia digital FUNIIXX!</p></div>
+  </section>
+  <section class="section reveal" id="clock">
+    <h2 class="section-title">// DIGITAL CLOCK</h2>
+    <div class="card clock-card"><div><div class="clock-caption">LOCAL TIME • WIB</div><div class="clock-time" id="clockTime">00:00:00</div><div class="clock-date" id="clockDate">Memuat tanggal...</div></div><div class="clock-icon">◷</div></div>
+  </section>
+  <section class="section reveal" id="arcade">
+    <h2 class="section-title">// ARCADE: NEON DODGE</h2>
+    <div class="card">
+      <h3 class="game-title">NEON DODGE</h3>
+      <p class="game-desc">Hindari blok merah selama mungkin. Geser pesawat neon, gunakan tombol di bawah, atau tekan tombol panah di keyboard. Jangan sampai tertabrak!</p>
+      <div class="gamehead"><span>SCORE: <b id="score">0</b></span><span>BEST: <b id="best">0</b></span></div>
+      <canvas id="game" width="720" height="360" aria-label="Permainan Neon Dodge"></canvas>
+      <div class="controls"><button id="left" aria-label="Gerak kiri">◀</button><button id="right" aria-label="Gerak kanan">▶</button></div>
+      <div class="game-actions"><button class="btn" id="start">▶ START GAME</button><button class="btn ghost" id="pause">Ⅱ PAUSE</button></div>
+      <div class="msg" id="msg">Tekan START GAME untuk bermain.</div>
+      <div class="hint">TIP: Di HP, geser pesawat langsung pada area permainan.</div>
+    </div>
+  </section>
+</main>
+<footer>DESIGNED WITH ♥ BY FUNIIXX · KEEP CREATING</footer>
+<script>
+// Lightweight Matrix rain: 30 FPS, reduced pixel ratio, pauses in background
+(()=>{const c=document.getElementById('matrix'),ctx=c.getContext('2d',{alpha:true});let drops=[],w=0,h=0,dpr=1,last=0,raf=0;function resize(){dpr=Math.min(devicePixelRatio||1,1.35);w=innerWidth;h=innerHeight;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.style.width=w+'px';c.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);drops=Array(Math.ceil(w/23)).fill(0).map(()=>Math.random()*-30)}function draw(t){raf=0;if(document.hidden)return;if(t-last<33){raf=requestAnimationFrame(draw);return}last=t;ctx.fillStyle='rgba(2,10,6,.20)';ctx.fillRect(0,0,w,h);ctx.font='13px monospace';const chars='アカサタナハマヤ0123456789ABCDEF';for(let i=0;i<drops.length;i++){let y=drops[i];ctx.fillStyle='#19d879';ctx.fillText(chars[(Math.random()*chars.length)|0],i*23,y*16);drops[i]=y*16>h&&Math.random()>.98?0:y+.8}raf=requestAnimationFrame(draw)}function start(){if(!raf&&!document.hidden)raf=requestAnimationFrame(draw)}function stop(){if(raf)cancelAnimationFrame(raf);raf=0}resize();start();addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{last=0;start()}})})();
+// Digital clock in Indonesia western time
+(()=>{const time=document.getElementById('clockTime'),date=document.getElementById('clockDate');function tick(){const now=new Date();time.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);date.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}tick();setInterval(tick,1000)})();
+// Soft reveal on scroll
+(()=>{const items=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)){items.forEach(x=>x.classList.add('visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(x=>io.observe(x))})();
+// Neon Dodge game
+(()=>{const c=document.getElementById('game'),g=c.getContext('2d'),W=c.width,H=c.height,scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),msg=document.getElementById('msg');let x=W/2-18,obs=[],particles=[],score=0,best=0,run=false,paused=false,over=false,frame=0,left=false,right=false,raf=0,last=0;try{best=+(localStorage.getItem('funiixxNeonBest')||0)}catch(e){}bestEl.textContent=best;
+function reset(){x=W/2-18;obs=[];particles=[];score=0;frame=0;over=false;scoreEl.textContent='0'}
+function burst(px,py){for(let i=0;i<22;i++)particles.push({x:px,y:py,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,life:1})}
+function draw(){g.clearRect(0,0,W,H);g.fillStyle='#020b06';g.fillRect(0,0,W,H);g.strokeStyle='rgba(57,255,154,.10)';g.lineWidth=1;for(let i=0;i<W;i+=40){g.beginPath();g.moveTo(i,0);g.lineTo(i,H);g.stroke()}for(let j=0;j<H;j+=40){g.beginPath();g.moveTo(0,j);g.lineTo(W,j);g.stroke()}
+g.save();g.shadowColor='#39ff9a';g.shadowBlur=22;g.fillStyle='#39ffb0';g.beginPath();g.moveTo(x+18,H-70);g.lineTo(x+36,H-30);g.lineTo(x+19,H-40);g.lineTo(x,H-30);g.closePath();g.fill();g.restore();
+obs.forEach(o=>{g.save();g.shadowColor='#ff315a';g.shadowBlur=18;g.fillStyle='#ff315a';g.fillRect(o.x,o.y,o.w,o.h);g.fillStyle='#ffb5c4';g.fillRect(o.x+4,o.y+3,Math.max(3,o.w-8),3);g.restore()});
+particles.forEach(p=>{g.globalAlpha=Math.max(0,p.life);g.fillStyle='#9dffd0';g.fillRect(p.x,p.y,3,3);g.globalAlpha=1});
+if(!run){g.textAlign='center';g.fillStyle='#baffd6';g.font='bold 20px Orbitron, sans-serif';g.shadowColor='#39ff9a';g.shadowBlur=12;g.fillText(over?'GAME OVER':paused?'PAUSED':'NEON DODGE',W/2,H/2);g.shadowBlur=0}}
+function finish(){run=false;over=true;burst(x+18,H-48);if(score>best){best=score;bestEl.textContent=best;try{localStorage.setItem('funiixxNeonBest',String(best))}catch(e){}}msg.textContent='Game over! Skor kamu: '+score+'. Tekan START untuk main lagi.';draw()}
+function loop(t){if(!run)return;const dt=Math.min((t-last)/16.67||1,2);last=t;frame++;if(left)x-=6*dt;if(right)x+=6*dt;x=Math.max(0,Math.min(W-36,x));if(frame%Math.max(22,52-Math.floor(score/5))===0){let w=24+Math.random()*36;obs.push({x:Math.random()*(W-w),y:-30,w,h:22,s:3+Math.min(score*.03,4)})}obs.forEach(o=>o.y+=o.s*dt);obs=obs.filter(o=>o.y<H+30);particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=.035*dt});particles=particles.filter(p=>p.life>0);
+for(const o of obs){if(x+5<o.x+o.w&&x+31>o.x&&H-65<o.y+o.h&&H-32>o.y){finish();return}}
+if(frame%7===0){score++;scoreEl.textContent=score}draw();raf=requestAnimationFrame(loop)}
+document.getElementById('start').onclick=()=>{if(run)return;if(over||(!paused&&frame===0))reset();run=true;paused=false;msg.textContent='Hindari blok merah! Kamu pasti bisa.';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);draw()};
+document.getElementById('pause').onclick=()=>{if(run){run=false;paused=true;cancelAnimationFrame(raf);msg.textContent='Game dijeda. Tekan START untuk lanjut.';draw()}};
+function hold(id,key){const b=document.getElementById(id);const down=e=>{e.preventDefault();if(key==='l')left=true;else right=true};const up=()=>{if(key==='l')left=false;else right=false};b.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,up))}
+hold('left','l');hold('right','r');addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','a','d','A','D'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')left=true;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')right=true});addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')right=false});addEventListener('blur',()=>{left=false;right=false});
+let dragging=false,lastTouch=0;c.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.pointerType==='pen'){dragging=true;lastTouch=e.clientX;c.setPointerCapture(e.pointerId)}});c.addEventListener('pointermove',e=>{if(dragging&&run){const dx=e.clientX-lastTouch;x+=dx*(W/c.clientWidth);lastTouch=e.clientX}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>c.addEventListener(ev,()=>dragging=false));draw()})();
+// Prevent Android's text-selection toolbar from appearing on long-press.
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+</script>
+</body>
+</html>
